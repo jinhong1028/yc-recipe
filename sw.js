@@ -1,5 +1,5 @@
 // Newest version when online, saved copy when offline.
-const C='yc-recipe-2',F=['./','manifest.json','icon-180.png','icon-512.png'];
+const C='yc-recipe-3',F=['./','manifest.json','logo-180.png','logo-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('yc-recipe-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url),font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(u.origin!==location.origin&&!font)return;
